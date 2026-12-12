@@ -2,6 +2,16 @@
 
 
 public enum EstadoRegistro {
-    ACTIVO,
-    ELIMINADO
+    ACTIVO("Registro vigente"),
+    ELIMINADO("Eliminado lógicamente");
+
+    private final String descripcion;
+
+    EstadoRegistro(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
 }
