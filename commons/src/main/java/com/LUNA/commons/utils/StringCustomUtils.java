@@ -41,4 +41,24 @@ public class StringCustomUtils {
                 .replace("Ã±","n");
 
     }
+
+    public static void validarEmail(String email, String mensaje) {
+
+        validarTamanio(email, 5, 100, mensaje);
+
+        if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            throw new DatoInvalidoException(mensaje);
+        }
+    }
+
+    public static void validarTelefono(String telefono, String mensaje) {
+
+        validarNoVacio(telefono, mensaje);
+
+        if (!telefono.matches("^[0-9]{10}$")) {
+            throw new DatoInvalidoException(mensaje);
+        }
+    }
+
+
 }
