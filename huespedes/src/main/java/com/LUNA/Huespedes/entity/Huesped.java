@@ -3,17 +3,14 @@ package com.LUNA.Huespedes.entity;
 import com.LUNA.commons.enums.EstadoRegistro;
 import com.LUNA.commons.enums.TipoDocumento;
 import com.LUNA.commons.exceptions.ConflictoException;
-import com.LUNA.commons.exceptions.DatoInvalidoException;
 import com.LUNA.commons.utils.StringCustomUtils;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 @Entity
 @Table(name = "HUESPEDES")
@@ -22,12 +19,6 @@ import java.util.regex.Pattern;
 @Builder
 @Getter
 public class Huesped {
-
-    private static final Pattern PATRON_EMAIL =
-            Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-
-    private static final Pattern PATRON_TELEFONO =
-            Pattern.compile("^[0-9]{10}$");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -64,59 +55,75 @@ public class Huesped {
     private EstadoRegistro estadoRegistro;
 
 
-    public static Huesped crear(
-            String nombre,
-            String apellidoPaterno,
-            String apellidoMaterno,
-            String email,
-            String telefono,
-            TipoDocumento tipoDocumento,
-            String numeroDocumento,
-            String nacionalidad
-    ) {
+    public static void validarDatos(
+            String nombre, String apellidoPaterno,
+            String apellidoMaterno, String email,
+            String telefono, TipoDocumento tipoDocumento,
+            String numeroDocumento, String nacionalidad) {
 
-        Huesped huesped = Huesped.builder()
-                .estadoRegistro(EstadoRegistro.ACTIVO)
-                .build();
+        StringCustomUtils.validarTamanio(
+                normalizarTexto(nombre), 2, 50,
+                "El nombre es requerido y debe contener entre 2 y 50 caracteres");
 
-        huesped.asignarDatos(
-                nombre,
-                apellidoPaterno,
-                apellidoMaterno,
-                email,
-                telefono,
+        StringCustomUtils.validarTamanio(
+                normalizarTexto(apellidoPaterno), 2, 50,
+                "El apellido paterno es requerido y debe contener entre 2 y 50 caracteres");
+
+        StringCustomUtils.validarTamanio(
+                normalizarTexto(apellidoMaterno), 2, 50,
+                "El apellido materno es requerido y debe contener entre 2 y 50 caracteres");
+
+        StringCustomUtils.validarEmail(
+                normalizarEmail(email),
+                "El email es requerido y debe tener un formato válido");
+
+        StringCustomUtils.validarTamanio(
+                normalizarEmail(email), 1, 254,
+                "El email debe contener hasta 254 caracteres");
+
+        StringCustomUtils.validarTelefono(
+                normalizarTexto(telefono),
+                "El teléfono es requerido y debe contener exactamente 10 dígitos numéricos");
+
+        StringCustomUtils.validarNoVacioGenerico(
                 tipoDocumento,
-                numeroDocumento,
-                nacionalidad
-        );
+                "El tipo de documento es requerido");
 
-        return huesped;
+        StringCustomUtils.validarTamanio(
+                normalizarTexto(numeroDocumento), 8, 20,
+                "El número de documento es requerido y debe contener entre 8 y 20 caracteres");
+
+        StringCustomUtils.validarTamanio(
+                normalizarTexto(nacionalidad), 1, 100,
+                "La nacionalidad es requerida y debe contener hasta 100 caracteres");
     }
 
 
-    public void actualizar(
-            String nombre,
-            String apellidoPaterno,
-            String apellidoMaterno,
-            String email,
-            String telefono,
-            TipoDocumento tipoDocumento,
-            String numeroDocumento,
-            String nacionalidad
-    ) {
+    public static String normalizarTexto(String valor) {
 
-        validarNoEliminado();
+        return valor == null ? null : valor.trim();
+    }
 
-        asignarDatos(
-                nombre,
-                apellidoPaterno,
-                apellidoMaterno,
-                email,
-                telefono,
-                tipoDocumento,
-                numeroDocumento,
-                nacionalidad
-        );
+    public String obtenerNombreCompleto() {
+        return String.join(" ",
+                this.getNombre(),
+                this.getApellidoPaterno(),
+                this.getApellidoMaterno());
+    }
+
+
+    public static String normalizarEmail(String email) {
+
+        return email == null
+                ? null
+                : email.trim().toLowerCase(Locale.ROOT);
+    }
+
+
+    private void validarNoEliminado() {
+
+        if (this.estadoRegistro == EstadoRegistro.ELIMINADO)
+            throw new ConflictoException("El huésped ya está eliminado");
     }
 
 
@@ -128,125 +135,49 @@ public class Huesped {
     }
 
 
-    private void asignarDatos(
-            String nombre,
-            String apellidoPaterno,
-            String apellidoMaterno,
-            String email,
-            String telefono,
-            TipoDocumento tipoDocumento,
-            String numeroDocumento,
-            String nacionalidad
-    ) {
+    public void actualizar(
+            String nombre, String apellidoPaterno,
+            String apellidoMaterno, String email,
+            String telefono, TipoDocumento tipoDocumento,
+            String numeroDocumento, String nacionalidad) {
 
-        nombre = validarTexto(
-                nombre, 2, 50,
-                "El nombre debe tener entre 2 y 50 caracteres"
-        );
+        validarNoEliminado();
 
-        apellidoPaterno = validarTexto(
-                apellidoPaterno, 2, 50,
-                "El apellido paterno debe tener entre 2 y 50 caracteres"
-        );
+        validarDatos(nombre, apellidoPaterno, apellidoMaterno,
+                email, telefono, tipoDocumento,
+                numeroDocumento, nacionalidad);
 
-        apellidoMaterno = validarTexto(
-                apellidoMaterno, 2, 50,
-                "El apellido materno debe tener entre 2 y 50 caracteres"
-        );
-
-        email = validarTexto(
-                email, 1, 254,
-                "El email es requerido y debe contener hasta 254 caracteres"
-        ).toLowerCase(Locale.ROOT);
-
-        telefono = validarTexto(
-                telefono, 10, 10,
-                "El teléfono debe contener exactamente 10 dígitos"
-        );
-
-        numeroDocumento = validarTexto(
-                numeroDocumento, 8, 20,
-                "El número de documento debe tener entre 8 y 20 caracteres"
-        );
-
-        nacionalidad = validarTexto(
-                nacionalidad, 1, 100,
-                "La nacionalidad es requerida y debe contener hasta 100 caracteres"
-        );
-
-        StringCustomUtils.validarNoVacioGenerico(
-                tipoDocumento,
-                "El tipo de documento es requerido"
-        );
-
-        StringCustomUtils.validarTamanio(
-                email, 1, 254,
-                "El email debe contener hasta 254 caracteres"
-        );
-
-        validarPatron(
-                email,
-                PATRON_EMAIL,
-                "El email no tiene un formato válido"
-        );
-
-        validarPatron(
-                telefono,
-                PATRON_TELEFONO,
-                "El teléfono debe contener exactamente 10 dígitos"
-        );
-
-        this.nombre = nombre;
-        this.apellidoPaterno = apellidoPaterno;
-        this.apellidoMaterno = apellidoMaterno;
-        this.email = email;
-        this.telefono = telefono;
+        this.nombre = normalizarTexto(nombre);
+        this.apellidoPaterno = normalizarTexto(apellidoPaterno);
+        this.apellidoMaterno = normalizarTexto(apellidoMaterno);
+        this.email = normalizarEmail(email);
+        this.telefono = normalizarTexto(telefono);
         this.tipoDocumento = tipoDocumento;
-        this.numeroDocumento = numeroDocumento;
-        this.nacionalidad = nacionalidad;
+        this.numeroDocumento = normalizarTexto(numeroDocumento);
+        this.nacionalidad = normalizarTexto(nacionalidad);
     }
 
 
-    private static String validarTexto(
-            String valor,
-            int minimo,
-            int maximo,
-            String mensaje
-    ) {
+    public static Huesped crear(
+            String nombre, String apellidoPaterno,
+            String apellidoMaterno, String email,
+            String telefono, TipoDocumento tipoDocumento,
+            String numeroDocumento, String nacionalidad) {
 
-        StringCustomUtils.validarNoVacio(valor, mensaje);
+        validarDatos(nombre, apellidoPaterno, apellidoMaterno,
+                email, telefono, tipoDocumento,
+                numeroDocumento, nacionalidad);
 
-        String textoNormalizado = valor.trim();
-
-        StringCustomUtils.validarTamanio(
-                textoNormalizado,
-                minimo,
-                maximo,
-                mensaje
-        );
-
-        return textoNormalizado;
-    }
-
-
-    private static void validarPatron(
-            String valor,
-            Pattern patron,
-            String mensaje
-    ) {
-
-        if (!patron.matcher(valor).matches()) {
-            throw new DatoInvalidoException(mensaje);
-        }
-    }
-
-
-    private void validarNoEliminado() {
-
-        if (estadoRegistro == EstadoRegistro.ELIMINADO) {
-            throw new ConflictoException(
-                    "El huésped ya está eliminado"
-            );
-        }
+        return Huesped.builder()
+                .nombre(normalizarTexto(nombre))
+                .apellidoPaterno(normalizarTexto(apellidoPaterno))
+                .apellidoMaterno(normalizarTexto(apellidoMaterno))
+                .email(normalizarEmail(email))
+                .telefono(normalizarTexto(telefono))
+                .tipoDocumento(tipoDocumento)
+                .numeroDocumento(normalizarTexto(numeroDocumento))
+                .nacionalidad(normalizarTexto(nacionalidad))
+                .estadoRegistro(EstadoRegistro.ACTIVO)
+                .build();
     }
 }
