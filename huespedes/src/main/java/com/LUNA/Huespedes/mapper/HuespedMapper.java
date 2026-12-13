@@ -3,7 +3,6 @@ package com.LUNA.Huespedes.mapper;
 import com.LUNA.Huespedes.entity.Huesped;
 import com.LUNA.commons.dto.huespedes.HuespedRequest;
 import com.LUNA.commons.dto.huespedes.HuespedResponse;
-import com.LUNA.commons.enums.TipoDocumento;
 import com.LUNA.commons.mapper.CommonMapper;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +20,7 @@ public class HuespedMapper implements CommonMapper<HuespedRequest, HuespedRespon
                 request.apellidoMaterno(),
                 request.email(),
                 request.telefono(),
-                TipoDocumento.obtenerTipoDocumentoPorId(request.idTipoDocumento()),
+                request.tipoDocumento(),
                 request.numeroDocumento(),
                 request.nacionalidad());
     }
@@ -33,11 +32,12 @@ public class HuespedMapper implements CommonMapper<HuespedRequest, HuespedRespon
                 ? null
                 : new HuespedResponse(
                 entidad.getId(),
-                entidad.obtenerNombreCompleto(),
+                entidad.getNombre(),
+                entidad.getApellidoPaterno(),
+                entidad.getApellidoMaterno(),
                 entidad.getEmail(),
                 entidad.getTelefono(),
-                entidad.getTipoDocumento().getDescripcion(),
-                entidad.getTipoDocumento().getId(),
+                entidad.getTipoDocumento(),
                 entidad.getNumeroDocumento(),
                 entidad.getNacionalidad(),
                 entidad.getEstadoRegistro());

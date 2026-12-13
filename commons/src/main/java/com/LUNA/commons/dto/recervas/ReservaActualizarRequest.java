@@ -11,12 +11,10 @@ import java.time.LocalDate;
 public record ReservaActualizarRequest(
 
         @Schema(description = "Identificador del huésped asociado", example = "1")
-        @NotNull(message = "El ID del huésped es requerido")
         @Positive(message = "El ID del huésped debe ser positivo")
         Long idHuesped,
 
         @Schema(description = "Identificador de la habitación asociada", example = "101")
-        @NotNull(message = "El ID de la habitación es requerido")
         @Positive(message = "El ID de la habitación debe ser positivo")
         Long idHabitacion,
 

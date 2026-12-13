@@ -92,19 +92,7 @@ public class Habitacion {
         StringCustomUtils.validarNoVacioGenerico(
                 nuevoEstado, "El estado de habitación es requerido");
 
-        ////REVISAR ESYTA VALIDACION
-        boolean cambioPermitido =
-                (estado == EstadoHabitacion.DISPONIBLE
-                        && (nuevoEstado == EstadoHabitacion.LIMPIEZA
-                        || nuevoEstado == EstadoHabitacion.MANTENIMIENTO))
-                        || (estado == EstadoHabitacion.LIMPIEZA
-                        && (nuevoEstado == EstadoHabitacion.DISPONIBLE
-                        || nuevoEstado == EstadoHabitacion.MANTENIMIENTO))
-                        || (estado == EstadoHabitacion.MANTENIMIENTO
-                        && (nuevoEstado == EstadoHabitacion.DISPONIBLE
-                        || nuevoEstado == EstadoHabitacion.LIMPIEZA));
-
-        if (!cambioPermitido) {
+        if (!estado.permiteCambioManualA(nuevoEstado)) {
             throw new ConflictoException(
                     "No está permitido cambiar manualmente de " + estado + " a " + nuevoEstado
             );
@@ -119,14 +107,7 @@ public class Habitacion {
         StringCustomUtils.validarNoVacioGenerico(
                 nuevoEstado, "El estado de habitación es requerido");
 
-        boolean cambioPermitido =
-                (estado == EstadoHabitacion.DISPONIBLE
-                        && nuevoEstado == EstadoHabitacion.OCUPADA)
-                        || (estado == EstadoHabitacion.OCUPADA
-                        && (nuevoEstado == EstadoHabitacion.DISPONIBLE
-                        || nuevoEstado == EstadoHabitacion.LIMPIEZA));
-
-        if (!cambioPermitido) {
+        if (!estado.permiteCambioAutomaticoA(nuevoEstado)) {
             throw new ConflictoException(
                     "No está permitido cambiar por reserva de " + estado + " a " + nuevoEstado
             );

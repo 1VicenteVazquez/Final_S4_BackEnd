@@ -4,25 +4,67 @@ import com.LUNA.commons.exceptions.DatoInvalidoException;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.EnumSet;
+import java.util.Set;
 
 public enum EstadoHabitacion{
 
     DISPONIBLE(
             1,
             "Lista para asignarse. Único estado desde el que se puede crear una reserva"
-    ),
+    ) {
+        @Override
+        public Set<EstadoHabitacion> cambiosManualesPermitidos() {
+            return EnumSet.of(LIMPIEZA, MANTENIMIENTO);
+        }
+
+        @Override
+        public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
+            return EnumSet.of(OCUPADA);
+        }
+    },
     OCUPADA(
             2,
             "Asignada a una reserva vigente. Nadie puede cambiarla manualmente"
-    ),
+    ) {
+        @Override
+        public Set<EstadoHabitacion> cambiosManualesPermitidos() {
+            return Set.of();
+        }
+
+        @Override
+        public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
+            return EnumSet.of(DISPONIBLE, LIMPIEZA);
+        }
+    },
     LIMPIEZA(
             3,
             "Queda así tras el check-out. No se puede reservar hasta que un ADMIN la pase a DISPONIBLE"
-    ),
+    ) {
+        @Override
+        public Set<EstadoHabitacion> cambiosManualesPermitidos() {
+            return EnumSet.of(DISPONIBLE, MANTENIMIENTO);
+        }
+
+        @Override
+        public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
+            return Set.of();
+        }
+    },
     MANTENIMIENTO(
             4,
             "En reparación. No se puede reservar hasta que un ADMIN la pase a DISPONIBLE"
-    );
+    ) {
+        @Override
+        public Set<EstadoHabitacion> cambiosManualesPermitidos() {
+            return EnumSet.of(DISPONIBLE, LIMPIEZA);
+        }
+
+        @Override
+        public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
+            return Set.of();
+        }
+    };
 
     private static final Map<Integer, EstadoHabitacion> POR_ID = Map.of(
             1, DISPONIBLE,
@@ -33,6 +75,18 @@ public enum EstadoHabitacion{
 
     private final Integer id;
     private final String descripcion;
+
+    public abstract Set<EstadoHabitacion> cambiosManualesPermitidos();
+
+    public abstract Set<EstadoHabitacion> cambiosAutomaticosPermitidos();
+
+    public boolean permiteCambioManualA(EstadoHabitacion destino) {
+        return cambiosManualesPermitidos().contains(destino);
+    }
+
+    public boolean permiteCambioAutomaticoA(EstadoHabitacion destino) {
+        return cambiosAutomaticosPermitidos().contains(destino);
+    }
 
     EstadoHabitacion(Integer id, String descripcion) {
         this.id = id;

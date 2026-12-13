@@ -15,7 +15,7 @@ public record HabitacionRequest(
         Integer numero,
 
         @Schema(description = "Tipo de habitación", example = "DOBLE")
-        @NotBlank(message = "El tipo de habitación es requerido")
+        @NotNull(message = "El tipo de habitación es requerido")
         TipoHabitacion tipo,
 
         @Schema(description = "Precio por noche", example = "1500.00")

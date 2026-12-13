@@ -44,7 +44,7 @@ public class StringCustomUtils {
 
     public static void validarEmail(String email, String mensaje) {
 
-        validarTamanio(email, 5, 100, mensaje);
+        validarTamanio(email, 5, 254, mensaje);
 
         if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new DatoInvalidoException(mensaje);

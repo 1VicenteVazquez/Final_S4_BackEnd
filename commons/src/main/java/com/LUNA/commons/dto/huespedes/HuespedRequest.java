@@ -1,5 +1,6 @@
 package com.LUNA.commons.dto.huespedes;
 
+import com.LUNA.commons.enums.TipoDocumento;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 
@@ -36,12 +37,10 @@ public record HuespedRequest(
         @Pattern(regexp = "^[0-9]{10}$", message = "El teléfono debe contener solo 10 dígitos numéricos")
         String telefono,
 
-        @Schema(description = "Identificador del tipo de documento: 1 = INE, 2 = LICENCIA, 3 = PASAPORTE",
-                example = "1", minimum = "1", maximum = "3")
-        @NotNull(message = "El id del tipo de documento es requerido")
-        @Min(value = 1, message = "El id del tipo de documento no es válido")
-        @Max(value = 3, message = "El id del tipo de documento no es válido")
-        Long idTipoDocumento,
+        @Schema(description = "Tipo de documento", example = "INE",
+                allowableValues = {"INE", "LICENCIA", "PASAPORTE"})
+        @NotNull(message = "El tipo de documento es requerido")
+        TipoDocumento tipoDocumento,
 
         @Schema(description = "Número del documento de identificación del huésped",
                 example = "ABC123456789", minLength = 8, maxLength = 20)
@@ -55,7 +54,6 @@ public record HuespedRequest(
         String nacionalidad
 
 ) {
-
     public HuespedRequest {
         nombre = nombre == null ? null : nombre.trim();
         apellidoPaterno = apellidoPaterno == null ? null : apellidoPaterno.trim();
