@@ -39,7 +39,7 @@ public enum EstadoHabitacion{
         this.descripcion = descripcion;
     }
 
-    public Integer getId() {
+    public Integer getId()  {
         return id;
     }
 
