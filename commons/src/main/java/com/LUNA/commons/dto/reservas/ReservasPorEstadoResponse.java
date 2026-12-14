@@ -1,4 +1,4 @@
-package com.LUNA.commons.dto.recervas;
+package com.LUNA.commons.dto.reservas;
 
 import com.LUNA.commons.enums.EstadoReserva;
 import io.swagger.v3.oas.annotations.media.Schema;

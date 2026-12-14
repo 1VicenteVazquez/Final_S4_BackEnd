@@ -25,7 +25,7 @@ public class Habitacion {
     @Column(name = "ID_HABITACION")
     private Long id;
 
-    @Column(name = "NUMERO", nullable = false)
+    @Column(name = "NUMERO", precision = 10, scale = 0, nullable = false)
     private Integer numero;
 
     @Enumerated(EnumType.STRING)
@@ -35,7 +35,7 @@ public class Habitacion {
     @Column(name = "PRECIO", precision = 12, scale = 2, nullable = false)
     private BigDecimal precio;
 
-    @Column(name = "CAPACIDAD", nullable = false)
+    @Column(name = "CAPACIDAD", precision = 10, scale = 0, nullable = false)
     private Integer capacidad;
 
     @Enumerated(EnumType.STRING)
