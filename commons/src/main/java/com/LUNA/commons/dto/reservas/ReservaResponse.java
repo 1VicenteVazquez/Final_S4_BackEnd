@@ -1,4 +1,4 @@
-package com.LUNA.commons.dto.recervas;
+package com.LUNA.commons.dto.reservas;
 
 import com.LUNA.commons.dto.habitaciones.HabitacionResponse;
 import com.LUNA.commons.dto.huespedes.HuespedResponse;

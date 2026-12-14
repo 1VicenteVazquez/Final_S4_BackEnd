@@ -55,7 +55,7 @@ public class Huesped {
     private EstadoRegistro estadoRegistro;
 
 
-    public static void validarDatos(
+    private static void validarDatos(
             String nombre, String apellidoPaterno,
             String apellidoMaterno, String email,
             String telefono, TipoDocumento tipoDocumento,
@@ -99,7 +99,7 @@ public class Huesped {
     }
 
 
-    public static String normalizarTexto(String valor) {
+    private static String normalizarTexto(String valor) {
 
         return valor == null ? null : valor.trim();
     }
@@ -112,7 +112,7 @@ public class Huesped {
     }
 
 
-    public static String normalizarEmail(String email) {
+    private static String normalizarEmail(String email) {
 
         return email == null
                 ? null
