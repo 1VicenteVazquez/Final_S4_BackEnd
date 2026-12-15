@@ -22,6 +22,11 @@ public enum EstadoHabitacion{
         public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
             return EnumSet.of(OCUPADA);
         }
+
+        @Override
+        public boolean permiteEliminar() {
+            return true;
+        }
     },
     OCUPADA(
             2,
@@ -35,6 +40,11 @@ public enum EstadoHabitacion{
         @Override
         public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
             return EnumSet.of(DISPONIBLE, LIMPIEZA);
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return false;
         }
     },
     LIMPIEZA(
@@ -50,6 +60,11 @@ public enum EstadoHabitacion{
         public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
             return Set.of();
         }
+
+        @Override
+        public boolean permiteEliminar() {
+            return true;
+        }
     },
     MANTENIMIENTO(
             4,
@@ -63,6 +78,11 @@ public enum EstadoHabitacion{
         @Override
         public Set<EstadoHabitacion> cambiosAutomaticosPermitidos() {
             return Set.of();
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return true;
         }
     };
 
@@ -79,6 +99,8 @@ public enum EstadoHabitacion{
     public abstract Set<EstadoHabitacion> cambiosManualesPermitidos();
 
     public abstract Set<EstadoHabitacion> cambiosAutomaticosPermitidos();
+
+    public abstract boolean permiteEliminar();
 
     public boolean permiteCambioManualA(EstadoHabitacion destino) {
         return cambiosManualesPermitidos().contains(destino);

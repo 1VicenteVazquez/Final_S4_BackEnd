@@ -8,6 +8,7 @@ import com.LUNA.commons.utils.StringCustomUtils;
 import com.LUNA.commons.utils.ValoresNumericosUtils;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,8 +20,8 @@ import java.time.temporal.ChronoUnit;
 
 @Entity
 @Table(name = "RESERVAS")
-@AllArgsConstructor
-@NoArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Builder
 public class Reserva {
@@ -131,12 +132,11 @@ public class Reserva {
         validarNoEliminada();
         validarFechas(nuevaFechaEntrada, nuevaFechaSalida);
 
-        boolean puedeActualizar =
-                estado == EstadoReserva.CONFIRMADA
-                        || (estado == EstadoReserva.EN_CURSO
-                        && fechaEntrada.equals(nuevaFechaEntrada));
-
-        if (!puedeActualizar) {
+        if (!estado.permiteModificarFechas()
+                || (!estado.permiteModificarFechaEntrada()
+                && !fechaEntrada.equals(nuevaFechaEntrada))
+                || (!estado.permiteModificarFechaSalida()
+                && !fechaSalida.equals(nuevaFechaSalida))) {
             throw new ConflictoException(
                     "La reserva no permite modificar esas fechas en su estado actual"
             );
@@ -167,11 +167,7 @@ public class Reserva {
     public void eliminar() {
         validarNoEliminada();
 
-        boolean puedeEliminar =
-                estado == EstadoReserva.FINALIZADA
-                        || estado == EstadoReserva.CANCELADA;
-
-        if (!puedeEliminar) {
+        if (!estado.permiteEliminar()) {
             throw new ConflictoException(
                     "Solo se pueden eliminar reservas finalizadas o canceladas"
             );

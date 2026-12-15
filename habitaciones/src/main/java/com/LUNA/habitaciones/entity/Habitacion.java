@@ -14,8 +14,8 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "HABITACIONES")
-@AllArgsConstructor
-@NoArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 @Builder
 public class Habitacion {
@@ -119,7 +119,7 @@ public class Habitacion {
     public void eliminar() {
         validarNoEliminada();
 
-        if (estado == EstadoHabitacion.OCUPADA) {
+        if (!estado.permiteEliminar()) {
             throw new ConflictoException("No se puede eliminar una habitación ocupada");
         }
 
