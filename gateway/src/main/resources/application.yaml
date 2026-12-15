@@ -8,29 +8,21 @@ spring:
     gateway:
       server:
         webflux:
-          <forwarded:
-            prefix-enable: true
           routes:
-            - id: ruta-medicos
-              uri: lb://medicos
+            - id: ruta-huespedes
+              uri: lb://Huespedes
               predicates:
-                - Path=/api/medicos/**
-              filters:
-                - StripPrefix=2
+                - Path=/api/huespedes/**
 
-            - id: ruta-citas
-              uri: lb://citas
+            - id: ruta-habitaciones
+              uri: lb://habitaciones
               predicates:
-                - Path=/api/citas/**
-              filters:
-                - StripPrefix=2
+                - Path=/api/habitaciones/**
 
-            - id: ruta-pacientes
-              uri: lb://pacientes
+            - id: ruta-reservas
+              uri: lb://reserva
               predicates:
-                - Path=/api/pacientes/**
-              filters:
-                - StripPrefix=1
+                - Path=/api/reservas/**
 
 
 eureka:
