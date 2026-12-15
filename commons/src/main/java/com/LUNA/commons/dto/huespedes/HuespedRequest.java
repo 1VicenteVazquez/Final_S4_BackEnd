@@ -59,7 +59,7 @@ public record HuespedRequest(
         apellidoPaterno = apellidoPaterno == null ? null : apellidoPaterno.trim();
         apellidoMaterno = apellidoMaterno == null ? null : apellidoMaterno.trim();
         email = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
-        telefono = telefono == null ? null : telefono.trim();
+        telefono = telefono == null ? null : telefono.replaceAll("\\D", "");
         numeroDocumento = numeroDocumento == null ? null : numeroDocumento.trim();
         nacionalidad = nacionalidad == null ? null : nacionalidad.trim();
     }

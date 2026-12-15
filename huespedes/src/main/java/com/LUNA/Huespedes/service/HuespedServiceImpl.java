@@ -10,12 +10,10 @@ import com.LUNA.commons.enums.EstadoRegistro;
 import com.LUNA.commons.enums.TipoDocumento;
 import com.LUNA.commons.exceptions.ConflictoException;
 import com.LUNA.commons.exceptions.RecursoNoEncontradoException;
-import feign.FeignException;
+import com.LUNA.commons.exceptions.ServicioNoDisponibleException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -85,26 +83,10 @@ public class HuespedServiceImpl implements HuespedService {
 
         Huesped huesped = obtenerHuespedActivoPorId(id);
 
-        TipoDocumento tipoDocumento =
-                TipoDocumento.obtenerTipoDocumentoPorId(
-                        request.idTipoDocumento());
-
-        String email = Huesped.normalizarEmail(request.email());
-
-        String telefono = Huesped.normalizarTexto(request.telefono());
-
-        String numeroDocumento =
-                Huesped.normalizarTexto(request.numeroDocumento());
-
-        Huesped.validarDatos(
-                request.nombre(),
-                request.apellidoPaterno(),
-                request.apellidoMaterno(),
-                email,
-                telefono,
-                tipoDocumento,
-                numeroDocumento,
-                request.nacionalidad());
+        TipoDocumento tipoDocumento = request.tipoDocumento();
+        String email = request.email();
+        String telefono = request.telefono();
+        String numeroDocumento = request.numeroDocumento();
 
         validarUnicidad(
                 email,
@@ -193,29 +175,10 @@ public class HuespedServiceImpl implements HuespedService {
 
 
     private void validarReservasVigentes(Long id) {
-
-        Boolean tieneReservas;
-
-        try {
-
-            tieneReservas = reservaClient.tieneReservasVigentes(id);
-
-        } catch (FeignException e) {
-
-            if (e.status() < 0 || e.status() == 502
-                    || e.status() == 503 || e.status() == 504) {
-
-                throw new ResponseStatusException(
-                        HttpStatus.SERVICE_UNAVAILABLE,
-                        "El microservicio de reservas no está disponible", e);
-            }
-
-            throw e;
-        }
+        Boolean tieneReservas = reservaClient.tieneReservasVigentes(id);
 
         if (tieneReservas == null)
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
+            throw new ServicioNoDisponibleException(
                     "No fue posible consultar las reservas del huésped");
 
         if (Boolean.TRUE.equals(tieneReservas))

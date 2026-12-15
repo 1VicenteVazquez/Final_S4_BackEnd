@@ -87,12 +87,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         pd.setProperty("errores", errores);
         return handleExceptionInternal(e, pd, headers, status, request);
     }
-    // 500: un servicio remoto requerido no estÃ¡ disponible
+    // 503: un servicio remoto requerido no estÃ¡ disponible
     @ExceptionHandler({ServicioNoDisponibleException.class, RetryableException.class})
     public ProblemDetail handleServicioNoDisponible(Exception e){
         log.error("Servicio remoto no disponible", e);
-        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
-                "Error interno del servidor. Contacte al administrador.");
+        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
+                "El servicio dependiente no está disponible. Intente más tarde.");
     }
     // ---------- Red de seguridad ----------
 
