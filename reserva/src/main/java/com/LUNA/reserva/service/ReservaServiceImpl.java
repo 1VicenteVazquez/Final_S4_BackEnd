@@ -26,13 +26,16 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class ReservaServiceImpl implements ReservaService {
+
+    private static final Set<EstadoReserva> ESTADOS_RESERVA_VIGENTE =
+            Set.of(EstadoReserva.CONFIRMADA, EstadoReserva.EN_CURSO);
 
     private static final Integer ESTADO_DISPONIBLE =
             EstadoHabitacion.DISPONIBLE.getId();
@@ -95,10 +98,7 @@ public class ReservaServiceImpl implements ReservaService {
         boolean tieneReservaVigente =
                 reservaRepository.existsByIdHabitacionAndEstadoInAndEstadoRegistro(
                         request.idHabitacion(),
-                        EnumSet.of(
-                                EstadoReserva.CONFIRMADA,
-                                EstadoReserva.EN_CURSO
-                        ),
+                        ESTADOS_RESERVA_VIGENTE,
                         EstadoRegistro.ACTIVO
                 );
 
@@ -221,40 +221,54 @@ public class ReservaServiceImpl implements ReservaService {
             );
         }
 
-        reserva.actualizarEstado(nuevoEstado);
-        Reserva actualizada = reservaRepository.saveAndFlush(reserva);
-
-        EstadoHabitacion estadoHabitacionRespuesta = habitacion.estado();
-
-        if (nuevoEstado == EstadoReserva.FINALIZADA) {
-            habitacionClient.cambiarEstadoPorReserva(
-                    reserva.getIdHabitacion(),
-                    ESTADO_LIMPIEZA
+        EstadoHabitacion estadoHabitacionRespuesta = switch (nuevoEstado) {
+            case CONFIRMADA -> throw new ConflictoException(
+                    "No está permitida la transición a CONFIRMADA"
             );
-            estadoHabitacionRespuesta = EstadoHabitacion.LIMPIEZA;
-        } else if (nuevoEstado == EstadoReserva.CANCELADA) {
-            habitacionClient.cambiarEstadoPorReserva(
-                    reserva.getIdHabitacion(),
-                    ESTADO_DISPONIBLE
+            case EN_CURSO -> EstadoHabitacion.OCUPADA;
+            case FINALIZADA -> EstadoHabitacion.LIMPIEZA;
+            case CANCELADA -> EstadoHabitacion.DISPONIBLE;
+        };
+
+        boolean requiereCambioHabitacion =
+                estadoHabitacionRespuesta != habitacion.estado();
+
+        try {
+            if (requiereCambioHabitacion) {
+                habitacionClient.cambiarEstadoPorReserva(
+                        reserva.getIdHabitacion(),
+                        estadoHabitacionRespuesta.getId()
+                );
+            }
+
+            reserva.actualizarEstado(nuevoEstado);
+            Reserva actualizada = reservaRepository.saveAndFlush(reserva);
+
+            HabitacionResponse habitacionActualizada = new HabitacionResponse(
+                    habitacion.id(),
+                    habitacion.numero(),
+                    habitacion.tipo(),
+                    habitacion.precio(),
+                    habitacion.capacidad(),
+                    estadoHabitacionRespuesta,
+                    habitacion.estadoRegistro()
             );
-            estadoHabitacionRespuesta = EstadoHabitacion.DISPONIBLE;
+
+            return reservaMapper.entidadAResponse(
+                    actualizada,
+                    huesped,
+                    habitacionActualizada
+            );
+        } catch (RuntimeException errorOriginal) {
+            if (requiereCambioHabitacion) {
+                compensarCambioHabitacion(
+                        reserva.getIdHabitacion(),
+                        estadoHabitacionRespuesta,
+                        errorOriginal
+                );
+            }
+            throw errorOriginal;
         }
-
-        HabitacionResponse habitacionActualizada = new HabitacionResponse(
-                habitacion.id(),
-                habitacion.numero(),
-                habitacion.tipo(),
-                habitacion.precio(),
-                habitacion.capacidad(),
-                estadoHabitacionRespuesta,
-                habitacion.estadoRegistro()
-        );
-
-        return reservaMapper.entidadAResponse(
-                actualizada,
-                huesped,
-                habitacionActualizada
-        );
     }
 
     @Override
@@ -279,7 +293,7 @@ public class ReservaServiceImpl implements ReservaService {
 
         return reservaRepository.existsByIdHuespedAndEstadoInAndEstadoRegistro(
                 idHuesped,
-                EnumSet.of(EstadoReserva.CONFIRMADA, EstadoReserva.EN_CURSO),
+                ESTADOS_RESERVA_VIGENTE,
                 EstadoRegistro.ACTIVO
         );
     }
@@ -297,10 +311,7 @@ public class ReservaServiceImpl implements ReservaService {
         return reservaRepository
                 .findAllByIdHabitacionAndEstadoInAndEstadoRegistro(
                         idHabitacion,
-                        EnumSet.of(
-                                EstadoReserva.CONFIRMADA,
-                                EstadoReserva.EN_CURSO
-                        ),
+                        ESTADOS_RESERVA_VIGENTE,
                         EstadoRegistro.ACTIVO
                 )
                 .stream()
@@ -429,6 +440,47 @@ public class ReservaServiceImpl implements ReservaService {
                     new ServicioNoDisponibleException(
                             "Falló la operación de reserva y no fue posible "
                                     + "restaurar la habitación");
+            error.addSuppressed(errorOriginal);
+            error.addSuppressed(errorCompensacion);
+            throw error;
+        }
+    }
+
+    private void compensarCambioHabitacion(
+            Long idHabitacion,
+            EstadoHabitacion estadoDestinoEsperado,
+            RuntimeException errorOriginal
+    ) {
+        try {
+            HabitacionResponse habitacionActual =
+                    habitacionClient.obtenerPorIdSinEstado(idHabitacion);
+
+            if (habitacionActual == null) {
+                throw new ServicioNoDisponibleException(
+                        "Habitaciones devolvió una respuesta vacía al verificar la compensación"
+                );
+            }
+
+            if (habitacionActual.estado() == EstadoHabitacion.OCUPADA) {
+                return;
+            }
+
+            if (habitacionActual.estado() != estadoDestinoEsperado) {
+                throw new ServicioNoDisponibleException(
+                        "No fue posible confirmar el estado de la habitación para compensarlo"
+                );
+            }
+
+            habitacionClient.cambiarEstadoPorReserva(
+                    idHabitacion,
+                    ESTADO_OCUPADA
+            );
+        } catch (RuntimeException errorCompensacion) {
+            ServicioNoDisponibleException error =
+                    new ServicioNoDisponibleException(
+                            "Falló el cambio de estado de la reserva y no fue posible "
+                                    + "restaurar la habitación a OCUPADA"
+                    );
             error.addSuppressed(errorOriginal);
             error.addSuppressed(errorCompensacion);
             throw error;

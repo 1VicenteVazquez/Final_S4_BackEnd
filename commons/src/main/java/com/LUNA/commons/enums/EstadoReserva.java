@@ -18,12 +18,52 @@ public enum EstadoReserva {
         public Set<EstadoReserva> puedeCambiar() {
             return EnumSet.of(EN_CURSO, CANCELADA);
         }
+
+        @Override
+        public boolean permiteModificarFechas() {
+            return true;
+        }
+
+        @Override
+        public boolean permiteModificarFechaEntrada() {
+            return true;
+        }
+
+        @Override
+        public boolean permiteModificarFechaSalida() {
+            return true;
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return false;
+        }
     },
 
     EN_CURSO(2, "Check-in realizado") {
         @Override
         public Set<EstadoReserva> puedeCambiar() {
             return EnumSet.of(FINALIZADA);
+        }
+
+        @Override
+        public boolean permiteModificarFechas() {
+            return true;
+        }
+
+        @Override
+        public boolean permiteModificarFechaEntrada() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteModificarFechaSalida() {
+            return true;
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return false;
         }
     },
 
@@ -32,6 +72,26 @@ public enum EstadoReserva {
         public Set<EstadoReserva> puedeCambiar() {
             return Set.of();
         }
+
+        @Override
+        public boolean permiteModificarFechas() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteModificarFechaEntrada() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteModificarFechaSalida() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return true;
+        }
     },
 
     CANCELADA(4, "Reserva cancelada") {
@@ -39,12 +99,40 @@ public enum EstadoReserva {
         public Set<EstadoReserva> puedeCambiar() {
             return Set.of();
         }
+
+        @Override
+        public boolean permiteModificarFechas() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteModificarFechaEntrada() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteModificarFechaSalida() {
+            return false;
+        }
+
+        @Override
+        public boolean permiteEliminar() {
+            return true;
+        }
     };
 
     private final Integer id;
     private final String descripcion;
 
     public abstract Set<EstadoReserva> puedeCambiar();
+
+    public abstract boolean permiteModificarFechas();
+
+    public abstract boolean permiteModificarFechaEntrada();
+
+    public abstract boolean permiteModificarFechaSalida();
+
+    public abstract boolean permiteEliminar();
 
     public boolean puedeCambiarA(EstadoReserva nuevoEstado) {
         return puedeCambiar().contains(nuevoEstado);
