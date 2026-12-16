@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.exceptions;
+package com.LUNA.auth.exceptions;
 
 public class DatoInvalidoException extends RuntimeException {
     public DatoInvalidoException(String message) {

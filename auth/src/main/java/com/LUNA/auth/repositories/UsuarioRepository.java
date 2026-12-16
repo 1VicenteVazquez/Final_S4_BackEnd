@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.repositories;
+package com.LUNA.auth.repositories;
 
 import com.LUNA.auth.entities.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;

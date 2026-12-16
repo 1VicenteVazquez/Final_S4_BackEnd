@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "habitaciones")
+@FeignClient(name = "HABITACIONES")
 public interface HabitacionClient {
 
     @GetMapping("/api/habitaciones/id-habitacion/{id}")

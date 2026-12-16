@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.utils;
+package com.LUNA.commons.utils;
 
 import com.LUNA.commons.exceptions.DatoInvalidoException;
 

@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.services;
+package com.LUNA.auth.services;
 
 import com.LUNA.auth.entities.Usuario;
 import com.LUNA.auth.repositories.UsuarioRepository;

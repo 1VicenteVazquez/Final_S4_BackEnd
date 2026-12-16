@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.docs;
+package com.LUNA.commons.docs;
 
 
 import io.swagger.v3.oas.annotations.media.Schema;

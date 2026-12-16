@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.exceptions;
+package com.LUNA.commons.exceptions;
 
 import feign.RetryableException;
 import lombok.extern.slf4j.Slf4j;

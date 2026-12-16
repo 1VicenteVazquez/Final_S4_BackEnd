@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons;
+package com.LUNA.commons;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.configuration;
+package com.LUNA.commons.configuration;
 
 import com.LUNA.commons.clients.FeignErrorDecoder;
 import feign.codec.ErrorDecoder;

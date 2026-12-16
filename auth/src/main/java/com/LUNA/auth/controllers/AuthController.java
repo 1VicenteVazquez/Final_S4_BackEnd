@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.controllers;
+package com.LUNA.auth.controllers;
 
 import com.LUNA.auth.dto.LoginRequest;
 import com.LUNA.auth.dto.TokenResponse;

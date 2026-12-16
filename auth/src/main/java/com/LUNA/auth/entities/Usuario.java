@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.entities;
+package com.LUNA.auth.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

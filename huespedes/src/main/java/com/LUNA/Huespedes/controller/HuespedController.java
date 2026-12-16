@@ -22,7 +22,10 @@ public class HuespedController extends
     }
 
     @GetMapping("/id-huesped/{id}")
-    @Operation(summary = "Obtener huésped por ID sin importar su estado de registro")
+    @Operation(
+            summary = "Obtener huésped interno por ID",
+            description = "Consulta interna para Reserva. Devuelve el huésped aunque su estado de registro sea ELIMINADO; no se usa en los listados normales."
+    )
     @ApiResponse(responseCode = "200", description = "Huésped encontrado")
     @ApiResponse(responseCode = "400", description = "Identificador no válido")
     @ApiResponse(responseCode = "404", description = "Huésped no encontrado")
