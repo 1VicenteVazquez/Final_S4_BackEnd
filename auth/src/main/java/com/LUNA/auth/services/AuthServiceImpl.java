@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.services;
+package com.LUNA.auth.services;
 
 import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.JWSHeader;

@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.exceptions;
+package com.LUNA.auth.exceptions;
 
 import com.LUNA.commons.exceptions.EntidadRelacionadaException;
 import com.LUNA.commons.exceptions.ServicioNoDisponibleException;

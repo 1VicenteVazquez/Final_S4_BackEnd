@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.exceptions;
+package com.LUNA.commons.exceptions;
 
 public class ServicioNoDisponibleException extends RuntimeException {
     public ServicioNoDisponibleException(String message) {

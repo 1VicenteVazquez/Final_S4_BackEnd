@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.controller;
+package com.LUNA.commons.controller;
 
 import com.LUNA.commons.docs.ProblemaDoc;
 import com.LUNA.commons.service.CrudService;
@@ -32,14 +32,20 @@ public class CrudController<RQ, RS, S extends CrudService<RQ, RS>> {
     protected final S service;
 
     @GetMapping
-    @Operation(summary = "Listar registros")
+    @Operation(
+            summary = "Listar registros activos",
+            description = "Devuelve los registros activos del recurso. Los registros eliminados lógicamente no aparecen."
+    )
     @ApiResponse(responseCode = "200", description = "Listado obtenido")
     public ResponseEntity<List<RS>> listar() {
         return ResponseEntity.ok(service.listar());
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Obtener registro por ID")
+    @Operation(
+            summary = "Obtener registro activo por ID",
+            description = "Devuelve el registro activo identificado. Si no existe o fue eliminado lógicamente, responde 404."
+    )
     @ApiResponse(responseCode = "200", description = "Registro encontrado")
     @ApiResponse(responseCode = "404", description = "El registro no existe",
             content = @Content(mediaType = "application/problem+json",
@@ -53,7 +59,10 @@ public class CrudController<RQ, RS, S extends CrudService<RQ, RS>> {
     }
 
     @PostMapping
-    @Operation(summary = "Registrar un nuevo recurso")
+    @Operation(
+            summary = "Registrar un nuevo recurso",
+            description = "Crea un registro aplicando las validaciones y reglas de negocio definidas para el recurso."
+    )
     @ApiResponse(responseCode = "201", description = "Registro creado")
     @ApiResponse(responseCode = "409", description = "Conflicto con los datos enviados",
             content = @Content(mediaType = "application/problem+json",
@@ -66,7 +75,10 @@ public class CrudController<RQ, RS, S extends CrudService<RQ, RS>> {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Actualizar un registro existente")
+    @Operation(
+            summary = "Actualizar un registro existente",
+            description = "Actualiza el registro indicado aplicando las reglas de modificación propias del recurso."
+    )
     @ApiResponse(responseCode = "200", description = "Registro actualizado")
     @ApiResponse(responseCode = "404", description = "El registro no existe",
             content = @Content(mediaType = "application/problem+json",
@@ -85,7 +97,10 @@ public class CrudController<RQ, RS, S extends CrudService<RQ, RS>> {
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Eliminar un registro")
+    @Operation(
+            summary = "Eliminar un registro lógicamente",
+            description = "Marca el registro como eliminado sin borrarlo físicamente. Las reglas del recurso pueden impedir la operación con 409."
+    )
     @ApiResponse(responseCode = "204", description = "Registro eliminado")
     @ApiResponse(responseCode = "404", description = "El registro no existe",
             content = @Content(mediaType = "application/problem+json",

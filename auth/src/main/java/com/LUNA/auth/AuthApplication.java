@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth;
+package com.LUNA.auth;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

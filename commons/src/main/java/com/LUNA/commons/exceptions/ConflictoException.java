@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.exceptions;
+package com.LUNA.commons.exceptions;
 
 public class ConflictoException extends RuntimeException {
     public ConflictoException(String message) {

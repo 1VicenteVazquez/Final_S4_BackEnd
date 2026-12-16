@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.clients;
+package com.LUNA.commons.clients;
 
 import com.LUNA.commons.exceptions.ConflictoException;
 import com.LUNA.commons.exceptions.DatoInvalidoException;

@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.dto;
+package com.LUNA.auth.dto;
 
 import java.util.Set;
 

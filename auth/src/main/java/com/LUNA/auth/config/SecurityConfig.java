@@ -1,4 +1,4 @@
-﻿package com.LUNA.auth.config;
+package com.LUNA.auth.config;
 
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;

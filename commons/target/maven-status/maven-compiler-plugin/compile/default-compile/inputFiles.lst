@@ -1,16 +1,30 @@
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\clients\FeignErrorDecoder.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\CommonsApplication.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\configuration\FeingClientConfig.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\controller\CrudController.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\docs\ProblemaDoc.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\enums\EstadoRegistro.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\ConflictoException.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\DatoInvalidoException.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\EntidadRelacionadaException.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\GlobalExceptionHandler.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\RecursoNoEncontradoException.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\exceptions\ServicioNoDisponibleException.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\mapper\CommonMapper.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\service\CrudService.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\utils\StringCustomUtils.java
-C:\Users\ramir\Downloads\PROYECTO HOTEL\Final_S4_BackEnd\commons\src\main\java\com\LUNA\commons\utils\ValoresNumericosUtils.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\clients\FeignErrorDecoder.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\clients\recerva\ReservaClient.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\clients\ReservaClient.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\CommonsApplication.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\configuration\FeingClientConfig.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\controller\CrudController.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\docs\ProblemaDoc.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\habitaciones\HabitacionRequest.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\habitaciones\HabitacionResponse.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\huespedes\HuespedRequest.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\huespedes\HuespedResponse.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\reservas\ReservaActualizarRequest.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\reservas\ReservaRequest.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\reservas\ReservaResponse.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\dto\reservas\ReservasPorEstadoResponse.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\enums\EstadoHabitacion.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\enums\EstadoRegistro.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\enums\EstadoReserva.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\enums\TipoDocumento.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\enums\TipoHabitacion.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\ConflictoException.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\DatoInvalidoException.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\EntidadRelacionadaException.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\GlobalExceptionHandler.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\RecursoNoEncontradoException.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\exceptions\ServicioNoDisponibleException.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\mapper\CommonMapper.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\service\CrudService.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\utils\StringCustomUtils.java
+C:\Users\1vice\Escritorio\Poryecto_Final\commons\src\main\java\com\LUNA\commons\utils\ValoresNumericosUtils.java

@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons;
+package com.LUNA.commons;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.exceptions;
+package com.LUNA.commons.exceptions;
 
 public class EntidadRelacionadaException extends RuntimeException {
     public EntidadRelacionadaException(String message) {

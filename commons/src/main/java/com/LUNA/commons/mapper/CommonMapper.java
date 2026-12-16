@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.mapper;
+package com.LUNA.commons.mapper;
 
 
 public interface CommonMapper<RQ, RS, E> {

@@ -1,4 +1,4 @@
-﻿package com.LUNA.commons.enums;
+package com.LUNA.commons.enums;
 
 
 public enum EstadoRegistro {

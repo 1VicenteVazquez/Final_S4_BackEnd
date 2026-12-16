@@ -1,4 +1,4 @@
-﻿package com.LUNA.eureka;
+package com.LUNA.eureka;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
