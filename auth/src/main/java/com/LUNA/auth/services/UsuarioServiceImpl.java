@@ -78,7 +78,9 @@ public class UsuarioServiceImpl implements UsuarioService {
         if (idActual != null ? id.equals(idActual) : usuario.getUsername().equalsIgnoreCase(nombreActual)) {
             throw new ConflictoException("No puedes eliminar tu propio usuario");
         }
-        validarOtroAdministrador(usuario);
+        if (esAdministrador(usuario.getRoles())) {
+            throw new ConflictoException("No se permite eliminar cuentas administradoras");
+        }
         usuario.setEstadoRegistro(ELIMINADO);
         usuarioRepository.save(usuario);
     }
