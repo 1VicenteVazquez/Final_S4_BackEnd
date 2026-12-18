@@ -31,6 +31,7 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClientRepository;
 import org.springframework.security.oauth2.server.authorization.settings.AuthorizationServerSettings;
 import org.springframework.security.oauth2.server.authorization.settings.ClientSettings;
+import org.springframework.security.oauth2.server.authorization.settings.TokenSettings;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
@@ -40,6 +41,7 @@ import org.springframework.web.cors.CorsConfiguration;
 
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
+import java.time.Duration;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.util.List;
@@ -114,17 +116,19 @@ public class SecurityConfig {
     }
 
     @Bean
-    RegisteredClientRepository registeredClientRepository() {
+    RegisteredClientRepository registeredClientRepository(
+            @Value("${auth.jwt.expiration-seconds:900}") long expirationSeconds) {
         RegisteredClient oidcClient = RegisteredClient.withId(UUID.randomUUID().toString())
                 .clientId("oidc-client")
                 .clientSecret("{noop}secret")
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-                .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
                 .redirectUri("http://127.0.0.1:8080/login/oauth2/code/oidc-client")
                 .postLogoutRedirectUri("http://127.0.0.1:8080/")
                 .scope(OidcScopes.OPENID)
                 .scope(OidcScopes.PROFILE)
+                .tokenSettings(TokenSettings.builder()
+                        .accessTokenTimeToLive(Duration.ofSeconds(expirationSeconds)).build())
                 .clientSettings(ClientSettings.builder().requireAuthorizationConsent(true).build())
                 .build();
 
@@ -184,21 +188,19 @@ public class SecurityConfig {
                         return rolRepo.save(r);
                     });
 
-            if (userRepo.findByUsername("admin").isEmpty()) {
-                Usuario admin = new Usuario();
-                admin.setUsername("admin");
-                admin.setPassword(encoder.encode("admin"));
-                admin.setRoles(Set.of(adminRole));
-                userRepo.save(admin);
-            }
+            if (userRepo.count() > 0) return;
 
-            if (userRepo.findByUsername("usuario").isEmpty()) {
-                Usuario user = new Usuario();
-                user.setUsername("usuario");
-                user.setPassword(encoder.encode("usuario"));
-                user.setRoles(Set.of(userRole));
-                userRepo.save(user);
-            }
+            Usuario admin = new Usuario();
+            admin.setUsername("admin");
+            admin.setPassword(encoder.encode("admin"));
+            admin.setRoles(Set.of(adminRole));
+            userRepo.save(admin);
+
+            Usuario user = new Usuario();
+            user.setUsername("usuario");
+            user.setPassword(encoder.encode("usuario"));
+            user.setRoles(Set.of(userRole));
+            userRepo.save(user);
         };
     }
 }

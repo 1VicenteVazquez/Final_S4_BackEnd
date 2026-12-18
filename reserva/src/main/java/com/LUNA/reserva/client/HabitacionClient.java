@@ -12,6 +12,12 @@ public interface HabitacionClient {
     @GetMapping("/api/habitaciones/id-habitacion/{id}")
     HabitacionResponse obtenerPorIdSinEstado(@PathVariable("id") Long id);
 
+    @PatchMapping("/api/habitaciones/id-habitacion/{id}/restaurar-ocupacion/{idEstadoEsperado}")
+    void restaurarOcupacion(
+            @PathVariable("id") Long id,
+            @PathVariable("idEstadoEsperado") Integer idEstadoEsperado
+    );
+
     @PatchMapping(
             "/api/habitaciones/id-habitacion/{id}/estado-reserva/{idEstado}"
     )

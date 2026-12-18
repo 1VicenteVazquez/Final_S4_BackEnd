@@ -30,7 +30,8 @@ public class HabitacionSecurityConfig {
                         // Cambio automático que solicita el flujo de Reservas.
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/habitaciones/id-habitacion/*/estado-reserva/*"
+                                "/api/habitaciones/id-habitacion/*/estado-reserva/*",
+                                "/api/habitaciones/id-habitacion/*/restaurar-ocupacion/*"
                         ).hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/habitaciones/**")
                         .hasAuthority("ROLE_ADMIN")

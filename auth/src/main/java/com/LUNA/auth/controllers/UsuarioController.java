@@ -8,6 +8,8 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Set;
@@ -24,22 +26,27 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.listar());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioResponse> obtenerPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(usuarioService.obtenerPorId(id));
+    }
+
     @PostMapping
     public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody UsuarioRequest request) {
         // 201 Created: el POST crea un recurso nuevo
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.registrar(request));
     }
 
-    @PutMapping("/{username}")
-    public ResponseEntity<UsuarioResponse> actualizar(@PathVariable String username,
-                                                      @Valid @RequestBody UsuarioUpdateRequest request) {
-        return ResponseEntity.ok(usuarioService.actualizar(username, request));
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioResponse> actualizar(
+            @PathVariable Long id, @Valid @RequestBody UsuarioUpdateRequest request) {
+        return ResponseEntity.ok(usuarioService.actualizar(id, request));
     }
 
-    @DeleteMapping("/{username}")
-    public ResponseEntity<Void> eliminar(@PathVariable String username) {
-        usuarioService.eliminar(username);
-        // 204 No Content: se eliminÃ³ y no hay nada que devolver
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id, Authentication autenticacion) {
+        Number idActual = autenticacion.getPrincipal() instanceof Jwt jwt ? jwt.getClaim("idUsuario") : null;
+        usuarioService.eliminar(id, idActual == null ? null : idActual.longValue(), autenticacion.getName());
         return ResponseEntity.noContent().build();
     }
 }

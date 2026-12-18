@@ -116,6 +116,15 @@ public class Habitacion {
         this.estado = nuevoEstado;
     }
 
+    public void restaurarOcupacion(EstadoHabitacion estadoEsperado) {
+        validarNoEliminada();
+        if (estado != estadoEsperado ||
+                (estado != EstadoHabitacion.LIMPIEZA && estado != EstadoHabitacion.DISPONIBLE)) {
+            throw new ConflictoException("El estado actual no permite restaurar la ocupación");
+        }
+        estado = EstadoHabitacion.OCUPADA;
+    }
+
     public void eliminar() {
         validarNoEliminada();
 

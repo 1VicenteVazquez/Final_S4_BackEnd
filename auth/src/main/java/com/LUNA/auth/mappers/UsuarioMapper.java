@@ -16,10 +16,12 @@ public class UsuarioMapper {
     public UsuarioResponse entityToResponse(Usuario usuario) {
         return usuario == null ? null
                 : new UsuarioResponse(
+                usuario.getId(),
                 usuario.getUsername(),
                 usuario.getRoles().stream()
                         .map(Rol::getNombre)
-                        .collect(Collectors.toSet()));
+                        .collect(Collectors.toSet()),
+                usuario.getEstadoRegistro());
     }
 
     /**
