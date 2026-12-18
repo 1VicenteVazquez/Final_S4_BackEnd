@@ -134,6 +134,14 @@ public class HabitacionServiceImpl implements HabitacionService {
         habitacionRepository.saveAndFlush(habitacion);
     }
 
+    @Override
+    @Transactional
+    public void restaurarOcupacion(Long id, Integer idEstadoEsperado) {
+        Habitacion habitacion = obtenerHabitacionActiva(id);
+        habitacion.restaurarOcupacion(EstadoHabitacion.obtenerPorId(idEstadoEsperado));
+        habitacionRepository.saveAndFlush(habitacion);
+    }
+
     private Habitacion obtenerHabitacionActiva(Long id) {
         validarIdPositivo(id);
 

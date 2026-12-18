@@ -59,6 +59,15 @@ public class HabitacionController extends CrudController<
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/id-habitacion/{id}/restaurar-ocupacion/{idEstadoEsperado}")
+    public ResponseEntity<Void> restaurarOcupacion(
+            @PathVariable @Positive Long id,
+            @PathVariable Integer idEstadoEsperado
+    ) {
+        service.restaurarOcupacion(id, idEstadoEsperado);
+        return ResponseEntity.noContent().build();
+    }
+
     @PatchMapping("/id-habitacion/{id}/estado-reserva/{idEstado}")
     @Operation(
             summary = "Cambiar automáticamente el estado por una reserva",

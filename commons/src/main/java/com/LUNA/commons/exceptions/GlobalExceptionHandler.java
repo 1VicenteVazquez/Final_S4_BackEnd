@@ -1,6 +1,7 @@
 package com.LUNA.commons.exceptions;
 
 import feign.RetryableException;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.context.MessageSourceResolvable;
@@ -27,10 +28,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
-    // 400: el cliente mandÃ³ un dato invÃ¡lido
+    // 400: el cliente mandó un dato inválido
     @ExceptionHandler(DatoInvalidoException.class)
     public ProblemDetail handleDatoInvalido(DatoInvalidoException e) {
-        log.warn("Dato invÃ¡lido: {}", e.getMessage());
+        log.warn("Dato inválido: {}", e.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
@@ -41,24 +42,24 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
-    // 409: EntidadRelacionada (relaciÃ³n existente entre registros)
+    // 409: EntidadRelacionada (relación existente entre registros)
     @ExceptionHandler(EntidadRelacionadaException.class)
     public ProblemDetail handleEntidadRelacionada(EntidadRelacionadaException e) {
-        log.warn("RelaciÃ³n encontrada: {}", e.getMessage());
+        log.warn("Relación encontrada: {}", e.getMessage());
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
-    // 409: la base de datos rechazÃ³ el dato (unique, foreign key...)
+    // 409: la base de datos rechazó el dato (unique, foreign key...)
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleIntegridad(DataIntegrityViolationException e) {
-        log.warn("La operaciÃ³n incumpliÃ³ una restricciÃ³n de integridad de datos");
+        log.warn("La operación incumplió una restricción de integridad de datos");
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "La operaciÃ³n viola una restricciÃ³n de datos (duplicado o registro en uso).");
+                "La operación viola una restricción de datos (duplicado o registro en uso).");
     }
 
 
     // ---------- Validaciones (sobrescriben a la clase base) ----------
 
-    // 400: fallÃ³ @Valid en el @RequestBody
+    // 400: falló @Valid en el @RequestBody
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
             MethodArgumentNotValidException e, HttpHeaders headers,
@@ -68,12 +69,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .map(err -> err.getField() + ": " + err.getDefaultMessage())
                 .toList();
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST, "Los datos enviados no son vÃ¡lidos.");
+                HttpStatus.BAD_REQUEST, "Los datos enviados no son válidos.");
         pd.setProperty("errores", errores);
         return handleExceptionInternal(e, pd, headers, status, request);
     }
 
-    // 400: fallÃ³ @Positive, @Min... en un @PathVariable o @RequestParam
+    // 400: falló @Positive, @Min... en un @PathVariable o @RequestParam
     @Override
     protected ResponseEntity<Object> handleHandlerMethodValidationException(
             HandlerMethodValidationException e, HttpHeaders headers,
@@ -83,11 +84,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .map(MessageSourceResolvable::getDefaultMessage)
                 .toList();
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST, "Uno o mÃ¡s parÃ¡metros no son vÃ¡lidos.");
+                HttpStatus.BAD_REQUEST, "Uno o más parámetros no son válidos.");
         pd.setProperty("errores", errores);
         return handleExceptionInternal(e, pd, headers, status, request);
     }
-    // 503: un servicio remoto requerido no estÃ¡ disponible
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ProblemDetail handleRestricciones(ConstraintViolationException e) {
+        ProblemDetail detalle = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, "Los parámetros enviados no son válidos.");
+        detalle.setProperty("errores", e.getConstraintViolations().stream()
+                .map(error -> error.getPropertyPath() + ": " + error.getMessage())
+                .toList());
+        return detalle;
+    }
+
+    // 503: un servicio remoto requerido no está disponible
     @ExceptionHandler({ServicioNoDisponibleException.class, RetryableException.class})
     public ProblemDetail handleServicioNoDisponible(Exception e){
         log.error("Servicio remoto no disponible", e);

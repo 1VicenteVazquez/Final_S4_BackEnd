@@ -1,16 +1,27 @@
 package com.LUNA.auth.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.util.Set;
 
 public record UsuarioUpdateRequest(
-        // Opcional: si no viene (null), se conserva el password actual.
-        // Si viene, debe cumplir el mismo tamaÃ±o que al registrar.
-        @Size(min = 8, max = 20, message = "La contraseÃ±a debe tener entre 8 y 20 caracteres")
+        @Size(min = 5, max = 20, message = "El usuario debe tener entre 5 y 20 caracteres")
+        @Pattern(regexp = "^[a-zA-Z0-9._-]+$", message = "El usuario contiene caracteres no permitidos")
+        String username,
+
+        @Size(min = 8, max = 64, message = "La contraseña debe tener entre 8 y 64 caracteres")
+        @Pattern(regexp = "^(?=.*[a-zA-Z])(?=.*[0-9]).+$",
+                message = "La contraseña debe contener al menos una letra y un número")
         String password,
 
-        @NotEmpty(message = "Los roles son requeridos")
-        Set<String> roles
-) {}
+        @NotEmpty(message = "Debes seleccionar un rol")
+        @Size(max = 1, message = "Selecciona un único rol")
+        Set<@NotBlank String> roles
+) {
+    public UsuarioUpdateRequest {
+        username = username == null ? null : username.trim();
+    }
+}

@@ -12,6 +12,8 @@ public interface HabitacionService
 
     void cambiarEstadoManualmente(Long id, Integer idEstado);
 
+    void restaurarOcupacion(Long id, Integer idEstadoEsperado);
+
     void cambiarEstadoPorReserva(
             Long id,
             EstadoHabitacion nuevoEstado

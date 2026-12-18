@@ -1,4 +1,4 @@
-package com.LUNA.reserva.config;
+package com.LUNA.commons.configuration;
 
 import feign.RequestInterceptor;
 import org.springframework.context.annotation.Bean;

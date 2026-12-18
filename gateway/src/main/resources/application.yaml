@@ -4,6 +4,13 @@ server:
 spring:
   application:
     name: gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTH_JWT_ISSUER_URI:http://localhost:9000}
+
   cloud:
     gateway:
       server:
@@ -24,12 +31,21 @@ spring:
                   - Authorization
                   - Content-Type
                 allowCredentials: true
+
           routes:
             - id: ruta-auth
               uri: lb://auth
               predicates:
-                - Path=/api/login,/admin/**
+                - Path=/api/login
               filters:
+                - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+
+            - id: ruta-usuarios
+              uri: lb://auth
+              predicates:
+                - Path=/api/usuarios,/api/usuarios/**
+              filters:
+                - RewritePath=/api/usuarios(?<segment>/?.*), /admin/usuarios$\{segment}
                 - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
 
             - id: ruta-huespedes
@@ -46,7 +62,6 @@ spring:
               uri: lb://reserva
               predicates:
                 - Path=/api/reservas/**
-
 
 eureka:
   client:

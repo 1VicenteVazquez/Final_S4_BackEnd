@@ -471,10 +471,7 @@ public class ReservaServiceImpl implements ReservaService {
                 );
             }
 
-            habitacionClient.cambiarEstadoPorReserva(
-                    idHabitacion,
-                    ESTADO_OCUPADA
-            );
+            habitacionClient.restaurarOcupacion(idHabitacion, estadoDestinoEsperado.getId());
         } catch (RuntimeException errorCompensacion) {
             ServicioNoDisponibleException error =
                     new ServicioNoDisponibleException(

@@ -2,11 +2,11 @@ package com.LUNA.auth.services;
 
 import com.LUNA.auth.entities.Usuario;
 import com.LUNA.auth.repositories.UsuarioRepository;
+import com.LUNA.commons.enums.EstadoRegistro;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -21,19 +21,27 @@ public class CustomUserDetails implements UserDetailsService {
     private final UsuarioRepository usuarioRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UsuarioAutenticado loadUserByUsername(String username) throws UsernameNotFoundException {
         log.info("Buscando usuario {}", username);
 
-        Usuario usuario = usuarioRepository.findByUsername(username)
+        Usuario usuario = usuarioRepository.findByUsernameIgnoreCaseAndEstadoRegistro(username.trim(), EstadoRegistro.ACTIVO)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario " + username + " no encontrado"));
 
-        // Cada Rol (ej. "ROLE_ADMIN") se convierte en una autoridad de Spring Security.
-        return new User(
-                usuario.getUsername(),
-                usuario.getPassword(), // hash BCrypt; Spring lo compara, nunca lo desencripta
-                usuario.getRoles().stream()
-                        .map(rol -> new SimpleGrantedAuthority(rol.getNombre()))
-                        .collect(Collectors.toSet())
-        );
+        return new UsuarioAutenticado(usuario);
+    }
+
+    public static final class UsuarioAutenticado extends User {
+        private final Long id;
+
+        private UsuarioAutenticado(Usuario usuario) {
+            super(usuario.getUsername(), usuario.getPassword(), usuario.getRoles().stream()
+                    .map(rol -> new SimpleGrantedAuthority(rol.getNombre()))
+                    .collect(Collectors.toSet()));
+            id = usuario.getId();
+        }
+
+        public Long getId() {
+            return id;
+        }
     }
 }

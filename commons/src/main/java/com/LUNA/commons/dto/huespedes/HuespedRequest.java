@@ -29,6 +29,7 @@ public record HuespedRequest(
         @NotBlank(message = "El email es requerido")
         @Size(min = 1, max = 254, message = "El email debe tener entre 1 y 254 caracteres")
         @Email(message = "El email debe tener el formato correcto (correo@dominio)")
+        @Pattern(regexp = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", message = "Ingresa un correo válido")
         String email,
 
         @Schema(description = "Número telefónico del huésped. Debe contener exactamente 10 dígitos.",
